@@ -49,16 +49,21 @@ Pull request Workflow
 
 This workflow will run whenever a pull request is created against the main branch. The pull request will run the default job as well as all the build jobs.
 
+![pull_request_workflow_diagram](./images/pull_request_workflow_diagram.png)
+
 Main Workflow
 -------------
 
 The main workflow runs whenever a pull-request is merged to the main branch. The build is similar to the pull-request build, but It also runs the Pages job which builds and publishes the doxygen apidocs in GitHub pages.
 
+![main_workflow_diagram](./images/main_workflow_diagram.png)
 
 Manual Workflow
 ---------------
 
-The manual pipeline is a workflow that can be run with custom parameters. It also allows running specific selected jobs. 
+The manual pipeline is a workflow that can be run with custom parameters. It also allows running specific selected jobs.
+
+![](images/manual_workflow_diagram.png)
 
 ### Run manual workflow
 
@@ -66,12 +71,17 @@ The manual pipeline is a workflow that can be run with custom parameters. It als
 
 2. Click on the Actions tab on the center of the upper menu ..
 
+![run_manual_workflow_step2](images/run_manual_workflow_step2.png)
+
 3. You will see three Github Workflows on the left side
 
+![run_manual_workflow_step3](images/run_manual_workflow_step3.png)
 
 4. Click on the Run Manually  workflow
 
 5. When the Run Manually workflow is selected, you will see a Run Workflow button on the right side of the screen. When you click on the Run Workflow button, a dialog window with inputs will be opened.
+
+![](images/run_manual_workflow_step5.png)
 
 6. Select or check the relevant options and click Run workflow green button on the lower section of the dialog
 

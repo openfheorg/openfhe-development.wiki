@@ -1,7 +1,7 @@
 GitHub Actions and Workflows
 ============================
 
-The [GitHub Documentation]() is the best resource for syntax, feature detail, and abilities of the CI/CD 
+The [GitHub Documentation](https://docs.github.com/en/actions) is the best resource for syntax, feature detail, and abilities of the CI/CD.
 
 actions
 -------
@@ -10,7 +10,7 @@ GitHub Actions are used to create function like abilities to the CI/CD. Thus red
 The first section of the [action.yml](actions/default_builder/action.yml) is to introduce the input arguments:
 
 - **[module_name](#module_name)**
-- **cmake_args**
+- **[cmake_args](#cmake_args)**
 - **native_backend**
 - **run_benchmark**
 - **run_tcm**
@@ -29,18 +29,48 @@ This is used as a prefix for the stages of the build
 workflows
 ---------
 
-### main
+### main workflow
 
 
 
-### manual
+### manual workflow
 
 The manual workflow allows for more configurations to be tested and the flexibility to test unique combinations.
 Should a new parameter be added it will need to be added to the `on.workflow_dispathc.inputs` section.
-Currently we have inputs of type `options` which will yield a dropdown, `boolean`
+Currently we have inputs of type `options` which will yield a dropdown and `boolean` which will yield a toggle box. There is a third type GitHub supports which is a `string` that we don't use on purpose.
 
+Currently the default build is always run, and like the [main](#main-workflow) and [pull-request](#pull-request) workflows the other builds depend on it. The difference is that each of the secondary build configurations can be enabled/disabled. By default none of the secondary builds are enabled. The code that enabled this is shown in the [Enablable Build](#enablable-build)
 
-#### Compiler
+![manual_workflow_options](images/manual_workflow_options.png)
+
+#### Enablable Build
+
+The code that allows the individual builds are a combination of the boolean inputs and an `if` in the *jobs*.
+See the example below for the **debug_mb2**
+
+*input section*
+```yml
+debug_mb2:
+        description: 'Run debug_mb2'
+        type: boolean
+        required: true
+        default: 'false'
+```
+The `type` key defines this input to be a checkbox, true or false, and the `default` unchecks/disables this by default.
+This key itself, `debug_mb2`, will be what is used later to enable/disable the job to run.
+
+*job section*
+```yml
+debug_mb2:
+    needs: default
+    if: ${{ github.event.inputs.debug_mb2 == 'true' }}
+    runs-on: [self-hosted, Linux, X64]
+    env:
+```
+The `needs` key, first line in the *debug_mb2* job, is to create a dependancy on the default, thus this will run after the default configuration completes.
+The `if` key, second line, is where we conditionally run the job, this logic uses the input parameter `debug_mb2` and skips the rest of this second if it is false.
+
+#### Compiler Selection
 
 Selecting the compiler is a bit convoluted, the JSON syntax is used to create a map between compilers and the cmake options to use the compiler selected.
 This map uses the `workflow_dispatch.inputs.compiler.options` as the key, and the cmake equivalent option as the value.
@@ -65,5 +95,11 @@ cmake_args: ${{ fromJson(env.COMPILERS_MAP)[github.event.inputs.compiler] }}
 ```
 
 ### pull-request
+
+This section is very similar to the [main](#main-workflow) workflow, please reference that.
+
+Notable differences:
+
+* Doesn't publish docs
 
 

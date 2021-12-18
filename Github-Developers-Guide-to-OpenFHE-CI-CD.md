@@ -3,60 +3,76 @@ GitHub Actions and Workflows
 
 The [GitHub Documentation](https://docs.github.com/en/actions) is the best resource for syntax, feature detail, and abilities of the CI/CD.
 
+
 actions
 -------
 
 GitHub Actions are used to create function like abilities to the CI/CD. Thus reducing the scripting, lines of code, and complexity of the [workflows](#workflows).
-The first section of the [.github/actions/default_builder/action.yml][1] is to introduce the input arguments:
+There is currently a single action to help build and test a given configuration [.github/actions/default_builder/action.yml][1].
+The flow of this actions is:
 
-- **[module_name](#module_name)**
-- **[cmake_args](#cmake_args)**
-- **[native_backend](#native_backend)**
-- **[run_benchmark](#run_benchmark)**
-- **[run_tcm](#run_tcm)**
-- **[run_extras](#run_extras)**
+1. Cmake configuration based on *inputs*
+2. Build the configuration
+3. Run unittests on the configuration
+4. If benchmarking is requested via *inputs* run the benchmarks (takes a long time)
+5. If extras are requested via *inputs* run the extra binaries
 
-### Adding New Parameters
+The actions are flexible as when can pass `inputs` which can be seen in first section of the [.github/actions/default_builder/action.yml][1].
+These inputs can be used throughout the action.yml to change behaviour.
 
-To add new parameters to the default_builder action editing the [.github/actions/default_builder/action.yml][1]
 
-### inputs
+### Current Action Inputs
 
-#### module_name
+We currently have the following inputs supported:
 
-This is used as a prefix for the stages of the build
+* module_name - friendly string identifier for the configuration
+* cmake_args - fully customizeable string to override all previous arguments
+* native_backend - sets the NATIVE_SIZE
+* mathbackend - set the MATHBACKEND
+* with_debug - enables the Debug build type
+* with_tcm - enables TC malloc 
+* run_extras - enables the build and executation of extras.
+* with_nativeopts - enables native optimizations
+* run_benchmark - runs benchmarking
 
-### cmake_args
 
-This will be a list of all the options and cmake variables to set. This can be used to override any previous set values.
+### Adding New Inputs
 
-### native_backend
+To add new input to the `input` section in the [.github/actions/default_builder/action.yml][1]. 
+Take care that the type, required, and default values do not alter the existing behavior of the important [workflows](#workflows)
+After adding the parametner to [action.yml][1] you must set it using the `with` field, shown below, in any workflow that you want to use the new parameter.
 
-This defines what the repository uses for the basic word size, 32 | 64 | 128, it will be given in the integer format.
-CMake options NATIVE_SIZE will recieve this value and pass this into the C++ preprocessor.
+```yml
+uses: ./.github/actions/default_builder
+with:
+    module_name: mb4_tcm
+    mathbackend: 4
+    with_tcm: true
+    run_extras: true
+```
 
-### run_benchmark
 
-This input enables the entire benchmark step, if this input is not passed in the build will skip the benchmark step. 
-
-> ⚠ WARNING - This step is the most time consuming.
-
-### run_tcm
-
-TC malloc requires cmake arguments to be added and to also run a prerequiste make command `make tcm`, this input enables these requirements.
-
-### run_extras
 workflows
 ---------
 
-When developing a new workflow it is required that the *Default Branch* be set to whatever your development branch is to expose the workflows, and thus reverted on completetion.
-This can be done by navigating to the repository's `Settings > Branches` and selecting a new *Default Branch* as shown below.
+When designing the workflows for OpenFHE we too the approach of bundling a configuration together. 
+This influenced how the [action.yml][1] was designed, as we want to have the server configure, build, and run outputs without needing to pass artifacts around.
+Previously we had done all the builds for every configuration, then ran all the unittests for all the configurations, etc.
+This required over 20GB of artifacts be passed around.
 
-![switch_default_branch_diagram](./images/switch_default_branch_diagram.png)
+
+### pull-request
+
+This section is very similar to the [main](#main-workflow) workflow, please reference that.
+
+Notable differences:
+
+* Doesn't publish docs
 
 ### main workflow
 
 > Leaving for Matt to enter details
+
 
 ### manual workflow
 
@@ -66,7 +82,8 @@ Currently we have inputs of type `options` which will yield a dropdown and `bool
 
 Currently the default build is always run, and like the [main](#main-workflow) and [pull-request](#pull-request) workflows the other builds depend on it. The difference is that each of the secondary build configurations can be enabled/disabled. By default none of the secondary builds are enabled. The code that enabled this is shown in the [Enablable Build](#enablable-build)
 
-![manual_workflow_options](./images/manual_workflow_options.png)
+![manual_workflow_options](./images/Github-Users-Guide-to-OpenFHE-CI-CD/manual_workflow_options.png)
+
 
 #### Enablable Build
 
@@ -95,6 +112,7 @@ debug_mb2:
 The `needs` key, first line in the *debug_mb2* job, is to create a dependancy on the default, thus this will run after the default configuration completes.
 The `if` key, second line, is where we conditionally run the job, this logic uses the input parameter `debug_mb2` and skips the rest of this second if it is false.
 
+
 #### Compiler Selection
 
 Selecting the compiler is a bit convoluted, the JSON syntax is used to create a map between compilers and the cmake options to use the compiler selected.
@@ -121,18 +139,27 @@ cmake_args: ${{ fromJson(env.COMPILERS_MAP)[github.event.inputs.compiler] }}
 
 > Note - this can't be done in the [.github/actions/default_builder/action.yml][1], access to the `fromJson` function isn't available in that scope.
 
-### pull-request
 
-This section is very similar to the [main](#main-workflow) workflow, please reference that.
+### Modifying or Adding New Workflows
 
-Notable differences:
+When developing a new workflow it is required that the *Default Branch* be set to whatever your development branch is to expose the workflows, and thus reverted on completetion.
+This can be done by navigating to the repository's `Settings > Branches` and selecting a new *Default Branch* as shown below.
 
-* Doesn't publish docs
+![switch_default_branch_diagram](./images/Github-Developers-Guide-to-OpenFHE-CI-CD/switch_default_branch_diagram.png)
 
-AWS Server Setup
-----------------
+When modifying an existing workflow there are a few approaches for testing your changes.
+If the changes are to [pull-request](#pull-request) as soon as a pull-request is generated.
 
-# Setup GitHub Actions Runner
+
+Setup GitHub Actions Runner
+---------------------------
+
+### Setup Linux Server for OpenFHE
+
+OpenFHE 
+To see how to setup *[linux_platform_packages.sh][4]* in the repository, or run it on your linux platform.
+
+**Note** - this is for an Ubuntu 20.04 distribution.
 
 ### Launch an EC2 Instance using AWS CLI
 
@@ -152,41 +179,14 @@ This will create an EC2 instance.
 
 ### Configure the EC2 Instance as GitHub Actions Runner
 
-Refer this documentation on how to self-hosted runner to a repository:
-https://docs.github.com/en/actions/hosting-your-own-runners/adding-self-hosted-runners
+Refer this documentation, [adding-self-hosted-runners][2], on how to self-hosted runner to a repository.
+Below is an image of how to verify that a self-hosted runner is linked to the repository.
 
-*Commands to setup a new server*
+![github_add_self_hosted_server](./images/Github-Developers-Guide-to-OpenFHE-CI-CD/github_add_self_hosted_server.png)
 
-```bash
-#!/bin/bash
-
-update
-sudo apt update
-
-# install cmake
-sudo apt install cmake=3.16.3-1ubuntu1
-
-# install required packages
-sudo apt-get install -y build-essential
-sudo apt-get install -y autoconf
-sudo apt-get install -y libntl-dev
-sudo apt-get install -y libgmp-dev
-sudo apt-get install -y libtool
-
-# install clang
-sudo apt-get install -y clang-10 
-
-# Install optional extra compilers for manual pipeline
-sudo apt-get install -y g++-11 g++-10 clang-9 clang-11
-
-# for documentation
-sudo apt-get install doxygen -y
-sudo apt-get install graphviz -y
-
-# install required packages for NTL & GMP can be done with the script in OpenFHE 
-# repo/scripts/setup/NTL_and_GMP_install.sh
-sudo apt-get install -y curl tar lzip
-```
 
 <!-- References -->
 [1]: https://github.com/openfheorg/openfhe-temp/blob/main/.github/actions/default_builder/action.yml
+[2]: https://docs.github.com/en/actions/hosting-your-own-runners/adding-self-hosted-runners
+[3]: https://github.com/openfheorg/openfhe-temp/blob/main/.github/workflows/custom.yml
+[4]: https://github.com/openfheorg/openfhe-temp/blob/main/scripts/setup/linux_platform_packages.sh

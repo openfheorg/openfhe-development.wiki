@@ -4,7 +4,7 @@ Instructions for using vscode
 **Table of Contents**
 - [General Configuration](#general-configuration)
   - [Decrease Memory & CPU usage](#decrease-memory--cpu-usage)
-  - [Setup Palisade Install Path](#setup-palisade-install-path)
+  - [Setup OpenFHE Install Path](#setup-palisade-install-path)
   - [Markdown](#markdown)
   - [Setup Code Formatting](#setup-code-formatting)
   - [Setup code for Git](#setup-code-for-git)
@@ -15,7 +15,7 @@ Instructions for using vscode
 General Configuration
 =====================
 
-This section includes setting snippets to include in the to work with Palisade in a friendly manor. In addition we have some recommended extensions for developers to use:
+This section includes setting snippets to include in the to work with OpenFHE in a friendly manor. In addition we have some recommended extensions for developers to use:
 
 - [Clang-Format]
 - [GitLens]
@@ -34,10 +34,10 @@ Code uses inotify to monitor file changes, use the following to tell Code to ign
 },
 ```
 
-Setup Palisade Install Path
+Setup OpenFHE Install Path
 ---------------------------
 
-If developing external to the Palisade repository the following are great to add to the local `.vscode/settings.json`. This is normally intended for users or working with independent example repositories. 
+If developing external to the OpenFHE repository the following are great to add to the local `.vscode/settings.json`. This is normally intended for users or working with independent example repositories. 
 
 ```json
 // Include installed palisade for library references
@@ -49,12 +49,12 @@ If developing external to the Palisade repository the following are great to add
 ],
 ```
 
-> :warning: Using this inside the Palisade Development repository will create duplicate references, don't use it inside the repo.
+> :warning: Using this inside the OpenFHE Development repository will create duplicate references, don't use it inside the repo.
 
 Markdown
 --------
 
-Palisade uses markdown documents inside the repository to document details about the code. To get the most from code use the extension [Markdown All in One].
+OpenFHE uses markdown documents inside the repository to document details about the code. To get the most from code use the extension [Markdown All in One].
 
 Setup Code Formatting
 ---------------------

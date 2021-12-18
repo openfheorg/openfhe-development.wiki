@@ -158,7 +158,7 @@ CMakeLists.txt in your source tree, and add your CMake directives for your own p
 the end of the file.
 
 
-This file imports the Palisade package that was built and installed by the OpenFHE build.
+This file imports the OpenFHE package that was built and installed by the OpenFHE build.
 
 ## Cross Compiling with CMake [experimental feature]
 Cross compiling OpenFHE for other target environments is an experimental feature. Cross-compilation for new targets should require the following steps:

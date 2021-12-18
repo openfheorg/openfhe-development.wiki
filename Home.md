@@ -1,6 +1,6 @@
-# Welcome to the Palisade Wiki
+# Welcome to the OpenFHE Wiki
 
-Palisade is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
+OpenFHE is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
 
 This wiki is a collection of useful information for users. We welcome additional material from the community. Please send any suggestions, additional suggested documentation and general correspondence to
 
@@ -91,7 +91,7 @@ Documents and README.md files in the OpenFHE repo tree:
 2. [OpenFHE Release Notes](https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md) are updates for every major and minor release
 3. [Benchmarking OpenFHE code](https://gitlab.com/palisade/palisade-development/-/blob/master/benchmark/src/README.md) in the ```benchmark``` directory
 3. [Example Programs for the Public Key Encryption (PKE) Module](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/README.md) in the ```src/pke/examples``` directory
-4. [The Palisade Lattice Layer](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
+4. [The OpenFHE Lattice Layer](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
 5. [Various Mathematical Backends for Multiprecision Arithmetic](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/README.md) in the ```src/core/include/math``` directory
 6. [Discrete Gaussian Sampling implemented in OpenFHE](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/SAMPLING_README.md) in the ```src/core/include/math``` directory
 
@@ -101,7 +101,7 @@ Wiki pages in ```doc/wiki```
 3. [Publications on Lattice Crypto Scheme Implementations in OpenFHE](Publications) 
 3. [Known Issues](Known-Issues)
 3. [CI Documentation](CI-Documentation)
-7. [Exception Handling](Palisade-Exceptions)
+7. [Exception Handling](OpenFHE-Exceptions)
 8. [Frequently Asked Questions](Frequently-Asked-Questions)
 9. [How To Rebase a Feature Branch from the Master Branch](How-to-rebase-your-branch-from-the-master-branch)
 

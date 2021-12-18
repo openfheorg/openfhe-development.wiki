@@ -1,6 +1,6 @@
 # Welcome to the OpenFHE Wiki
 
-OpenFHE is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://github.com/openfheorg/openfhe-temp/blob/main//Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
+OpenFHE is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://github.com/openfheorg/openfhe-temp/blob/main//Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://github.com/openfheorg/openfhe-temp/blob/main/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
 
 This wiki is a collection of useful information for users. We welcome additional material from the community. Please send any suggestions, additional suggested documentation and general correspondence to
 
@@ -89,7 +89,7 @@ Documents and README.md files in the OpenFHE repo tree:
 2. [OpenFHE Webinars](https://palisade-crypto.org/webinars) are YouTube videos (recorded monthly) that introduce and and discuss latest news on OpenFHE, homomorphic encryption, and applications of homomorphic encryption 
 2. [OpenFHE API](https://palisade.gitlab.io/palisade-development/classes.html) is the API documentation automatically generated using Doxygen
 2. [OpenFHE Release Notes](https://github.com/openfheorg/openfhe-temp/blob/main//Release_Notes.md) are updates for every major and minor release
-3. [Benchmarking OpenFHE code](https://gitlab.com/palisade/palisade-development/-/blob/master/benchmark/src/README.md) in the ```benchmark``` directory
+3. [Benchmarking OpenFHE code](https://github.com/openfheorg/openfhe-temp/blob/main/benchmark/src/README.md) in the ```benchmark``` directory
 3. [Example Programs for the Public Key Encryption (PKE) Module](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/README.md) in the ```src/pke/examples``` directory
 4. [The OpenFHE Lattice Layer](https://github.com/openfheorg/openfhe-temp/blob/main//src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
 5. [Various Mathematical Backends for Multiprecision Arithmetic](https://github.com/openfheorg/openfhe-temp/blob/main//src/core/include/math/README.md) in the ```src/core/include/math``` directory

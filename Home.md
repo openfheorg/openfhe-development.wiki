@@ -1,6 +1,6 @@
 # Welcome to the OpenFHE Wiki
 
-OpenFHE is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
+OpenFHE is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://github.com/openfheorg/openfhe-temp/blob/main//Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
 
 This wiki is a collection of useful information for users. We welcome additional material from the community. Please send any suggestions, additional suggested documentation and general correspondence to
 
@@ -67,33 +67,33 @@ To become familiar with OpenFHE, we recommend that you review the following wiki
 
 To get familiar with the main API of OpenFHE, we recommend looking at the code of the following examples:
    1. FHE for arithmetic over integers (BFV): 
-       1. [Simple Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers.cpp)
-       2. [Simple Code Example with Serialization](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers-serial.cpp)
+       1. [Simple Code Example](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/simple-integers.cpp)
+       2. [Simple Code Example with Serialization](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/simple-integers-serial.cpp)
    1. FHE for arithmetic over integers (BGV): 
-       1. [Simple Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers-bgvrns.cpp)
-       2. [Simple Code Example with Serialization](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers-serial-bgvrns.cpp)
+       1. [Simple Code Example](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/simple-integers-bgvrns.cpp)
+       2. [Simple Code Example with Serialization](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/simple-integers-serial-bgvrns.cpp)
    1. FHE for arithmetic over real numbers (CKKS):
-       1. [Simple Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-real-numbers.cpp)
-       2. [Advanced Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/advanced-real-numbers.cpp)
-       2. [Advanced Code Example for High-Precision CKKS](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/advanced-real-numbers-128.cpp)
+       1. [Simple Code Example](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/simple-real-numbers.cpp)
+       2. [Advanced Code Example](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/advanced-real-numbers.cpp)
+       2. [Advanced Code Example for High-Precision CKKS](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/advanced-real-numbers-128.cpp)
    1. FHE for Boolean circuits (FHEW/TFHE):
-       1. [Simple Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/binfhe/examples/boolean.cpp)
-       2. [Code with JSON serialization](https://gitlab.com/palisade/palisade-development/blob/master/src/binfhe/examples/boolean-serial-json.cpp)
-       3. [Code with Binary Serialization](https://gitlab.com/palisade/palisade-development/blob/master/src/binfhe/examples/boolean-serial-binary.cpp)
+       1. [Simple Code Example](https://github.com/openfheorg/openfhe-temp/blob/main//src/binfhe/examples/boolean.cpp)
+       2. [Code with JSON serialization](https://github.com/openfheorg/openfhe-temp/blob/main//src/binfhe/examples/boolean-serial-json.cpp)
+       3. [Code with Binary Serialization](https://github.com/openfheorg/openfhe-temp/blob/main//src/binfhe/examples/boolean-serial-binary.cpp)
    1. Threshold FHE:
-       1. [Code Example for BGV, BFV, and CKKS](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/threshold-fhe.cpp)
+       1. [Code Example for BGV, BFV, and CKKS](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/threshold-fhe.cpp)
 
 # Further Documentation
 Documents and README.md files in the OpenFHE repo tree:
-1. [OpenFHE User Manual](https://gitlab.com/palisade/palisade-development/blob/master/doc/palisade_manual.pdf) contains detailed descriptions of the OpenFHE library and how to use it in applications
+1. [OpenFHE User Manual](https://github.com/openfheorg/openfhe-temp/blob/main//doc/palisade_manual.pdf) contains detailed descriptions of the OpenFHE library and how to use it in applications
 2. [OpenFHE Webinars](https://palisade-crypto.org/webinars) are YouTube videos (recorded monthly) that introduce and and discuss latest news on OpenFHE, homomorphic encryption, and applications of homomorphic encryption 
 2. [OpenFHE API](https://palisade.gitlab.io/palisade-development/classes.html) is the API documentation automatically generated using Doxygen
-2. [OpenFHE Release Notes](https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md) are updates for every major and minor release
+2. [OpenFHE Release Notes](https://github.com/openfheorg/openfhe-temp/blob/main//Release_Notes.md) are updates for every major and minor release
 3. [Benchmarking OpenFHE code](https://gitlab.com/palisade/palisade-development/-/blob/master/benchmark/src/README.md) in the ```benchmark``` directory
-3. [Example Programs for the Public Key Encryption (PKE) Module](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/README.md) in the ```src/pke/examples``` directory
-4. [The OpenFHE Lattice Layer](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
-5. [Various Mathematical Backends for Multiprecision Arithmetic](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/README.md) in the ```src/core/include/math``` directory
-6. [Discrete Gaussian Sampling implemented in OpenFHE](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/SAMPLING_README.md) in the ```src/core/include/math``` directory
+3. [Example Programs for the Public Key Encryption (PKE) Module](https://github.com/openfheorg/openfhe-temp/blob/main//src/pke/examples/README.md) in the ```src/pke/examples``` directory
+4. [The OpenFHE Lattice Layer](https://github.com/openfheorg/openfhe-temp/blob/main//src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
+5. [Various Mathematical Backends for Multiprecision Arithmetic](https://github.com/openfheorg/openfhe-temp/blob/main//src/core/include/math/README.md) in the ```src/core/include/math``` directory
+6. [Discrete Gaussian Sampling implemented in OpenFHE](https://github.com/openfheorg/openfhe-temp/blob/main//src/core/include/math/SAMPLING_README.md) in the ```src/core/include/math``` directory
 
 
 Wiki pages in ```doc/wiki```
@@ -107,16 +107,16 @@ Wiki pages in ```doc/wiki```
 
 # Modifying and Improving OpenFHE
 
-We encourage you to modify and improve upon OpenFHE. Please refer to the Contributing.md file for details on following our process for Major and Minor contributions, as well as discussions of our programming style requirements. [Contributing.md](https://gitlab.com/palisade/palisade-development/blob/master/Contributing.md).
+We encourage you to modify and improve upon OpenFHE. Please refer to the Contributing.md file for details on following our process for Major and Minor contributions, as well as discussions of our programming style requirements. [Contributing.md](https://github.com/openfheorg/openfhe-temp/blob/main//Contributing.md).
 
 * If you plan major modifications of OpenFHE, please consult with us first, as OpenFHE is a work in progress. This way you can make sure your additions will be consistent with the planned releases of OpenFHE. It will also ensure that you base your changes on the most recent version of the development library.
 
-* All additions to the released versions of OpenFHE are subject to approval by the OpenFHE governance team as outlined in the [OpenFHE Governance document.](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md)
+* All additions to the released versions of OpenFHE are subject to approval by the OpenFHE governance team as outlined in the [OpenFHE Governance document.](https://github.com/openfheorg/openfhe-temp/blob/main//Governance.md)
 
 # License Information
 
 The OpenFHE library uses the 2-clause BSD license which makes it easier for companies and other organizations to use the software and incorporate it into products without worry of entangling and distracting licensing issues.
-  * [The OpenFHE license can be seen here.](https://gitlab.com/palisade/palisade-development/blob/master/LICENSE)
+  * [The OpenFHE license can be seen here.](https://github.com/openfheorg/openfhe-temp/blob/main//LICENSE)
 
 # Thanks to Our Contributors
 
@@ -126,7 +126,7 @@ An up-to-date list of core and community developers who have contributed code or
 
 # How to Cite OpenFHE
 
-To cite OpenFHE in academic papers, please use the following BibTeX entry. If a different (older) version is used, please update the release version and month/year using the date from https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md
+To cite OpenFHE in academic papers, please use the following BibTeX entry. If a different (older) version is used, please update the release version and month/year using the date from https://github.com/openfheorg/openfhe-temp/blob/main//Release_Notes.md
 
 ```
 @misc{OpenFHE,

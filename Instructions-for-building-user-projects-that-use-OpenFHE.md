@@ -1,8 +1,8 @@
-PALISADE provides a sample CMake file for building your own C++ project that links to the PALISADE library. 
+OpenFHE provides a sample CMake file for building your own C++ project that links to the OpenFHE library. 
 
-The high-level instructions for building projects that use PALISADE are as follows:
+The high-level instructions for building projects that use OpenFHE are as follows:
 
-1. Build and install PALISADE using "make install". This will copy the PALISADE library files and header files to the directory chosen for installation.
+1. Build and install OpenFHE using "make install". This will copy the OpenFHE library files and header files to the directory chosen for installation.
 1. Create the folder for your project on your system.
 2. Copy CMakeLists.User.txt from the root directory of the git repo to the folder for your project.
 3. Rename CMakeLists.User.txt to CMakeLists.txt.

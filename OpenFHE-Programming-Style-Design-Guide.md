@@ -1,4 +1,4 @@
-PALISADE coding style is based on the official [Google C++ coding style](https://google.github.io/styleguide/cppguide.html).
+OpenFHE coding style is based on the official [Google C++ coding style](https://google.github.io/styleguide/cppguide.html).
 
 Of particular note on the documentation style:
 1.	We use doxygen commenting style on classes, methods and constants.
@@ -17,5 +17,5 @@ With regards to naming conventions:
 8.	Operator overloading is allowed, especially for binary operations
 
 We also follow these design principles:
-* cout should never be used for exception handling and should never be used in committed code in the core PALISADE library.
-* std::logic_error is the standard exception for all exceptions not caught by the PALISADE exception handling subsystem (which has not yet been universally implemented in the library at this time). 
+* cout should never be used for exception handling and should never be used in committed code in the core OpenFHE library.
+* std::logic_error is the standard exception for all exceptions not caught by the OpenFHE exception handling subsystem (which has not yet been universally implemented in the library at this time). 

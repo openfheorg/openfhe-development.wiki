@@ -1,22 +1,22 @@
 # Welcome to the Palisade Wiki
 
-Palisade is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [PALISADE Governance document](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md) for a listing of the various PALISADE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
+Palisade is an open source project. We are pleased to announce that we are in the process of transitioning to fiscal sponsorship by [NumFOCUS.org](https://numfocus.org/). Please see our [OpenFHE Governance document](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md) for a listing of the various OpenFHE teams and their responsibilities. Also see our [Code of Conduct](https://gitlab.com/palisade/palisade-development/blob/Code-of-conduct.md) for guidance on the responsibilities of our contributors and maintainers. 
 
 This wiki is a collection of useful information for users. We welcome additional material from the community. Please send any suggestions, additional suggested documentation and general correspondence to
 
-  * PALISADE Project contact@palisade-crypto.org
+  * OpenFHE Project contact@palisade-crypto.org
 
 or
 
-  * PALISADE Project Leads:
+  * OpenFHE Project Leads:
       * Kurt Rohloff krohloff@dualitytech.com, rohloff@njit.edu
       * Yuriy Polyakov ypolyakov@dualitytech.com
       * Dave Cousins dcousins@dualitytech.com
 
 
-# PALISADE Introduction
+# OpenFHE Introduction
 
-PALISADE is a general lattice cryptography library that currently includes efficient implementations of the following lattice cryptography capabilities:
+OpenFHE is a general lattice cryptography library that currently includes efficient implementations of the following lattice cryptography capabilities:
 * Fully Homomorphic Encryption (FHE)
    * Brakerski/Fan-Vercauteren (BFV) scheme for integer arithmetic
    * Brakerski-Gentry-Vaikuntanathan (BGV) scheme for integer arithmetic
@@ -26,7 +26,7 @@ PALISADE is a general lattice cryptography library that currently includes effic
    * Threshold FHE for BGV, BFV, and CKKS schemes
    * Proxy Re-Encryption for BGV, BFV, and CKKS schemes
 
-Note as of version 1.11, the following features have been moved to their own repositories in the PALISADE group.
+Note as of version 1.11, the following features have been moved to their own repositories in the OpenFHE group.
  
 * Digital Signature (https://gitlab.com/palisade/palisade-signature)
 * Identity-Based Encryption (https://gitlab.com/palisade/palisade-abe)
@@ -34,11 +34,11 @@ Note as of version 1.11, the following features have been moved to their own rep
 
 All the research prototypes for Key-Policy Attributed-Based Encryption and Program Obfuscation have been moved to https://gitlab.com/palisade/palisade-trapdoor)
 
-PALISADE is a cross-platform C++11 library supporting Linux, Windows, and macOS. The supported compilers are g++ v6.1 or later and clang++ v6.0 or later.
+OpenFHE is a cross-platform C++11 library supporting Linux, Windows, and macOS. The supported compilers are g++ v6.1 or later and clang++ v6.0 or later.
 
 The library also includes unit tests and sample application demos.
 
-PALISADE is available under the BSD 2-clause license.
+OpenFHE is available under the BSD 2-clause license.
 
 The library is based on modular architecture with the following layers:
 
@@ -49,23 +49,23 @@ The library is based on modular architecture with the following layers:
 
 A major focus is on the usability of the schemes. For instance, all FHE schemes with packing use the same common API, and are implemented using runtime polymorphism.
 
-PALISADE implements efficient Residue Number System (RNS) algorithms to achieve high performance for BGV, BFV, and CKKS, e.g., PALISADE was used as the library for a winning genome-wide association studies solution at iDASH'18. 
+OpenFHE implements efficient Residue Number System (RNS) algorithms to achieve high performance for BGV, BFV, and CKKS, e.g., OpenFHE was used as the library for a winning genome-wide association studies solution at iDASH'18. 
 
 By default, the library is built without external dependencies. But the user is also provided options to add GMP/NTL and/or tcmalloc (thread sensitive memory allocation) third-party libraries if desired.
 
-# Getting Started with PALISADE
+# Getting Started with OpenFHE
 
-To become familiar with PALISADE, we recommend that you review the following wiki articles:
+To become familiar with OpenFHE, we recommend that you review the following wiki articles:
 1. [General (OS-independent) Build instructions](Build-instructions)
-   1. [Building PALISADE in Linux](Instructions-for-building-PALISADE-in-Linux)
-   2. [Building PALISADE in Windows](Instructions-for-building-PALISADE-in-Windows)
-   3. [Building PALISADE in macOS](Instructions-for-building-PALISADE-in-macOS)
-   4. [Customizing the builds using CMake/make flags](Use-of-CMake-in-PALISADE)
-2. [Instructions for building C++ projects that use PALISADE](Instructions-for-building-user-projects-that-use-PALISADE)
-2. [Explore the PALISADE library directory structure](Library-Directory-Structure)
-3. [Use the PALISADE library](Use-The-Library)
+   1. [Building OpenFHE in Linux](Instructions-for-building-OpenFHE-in-Linux)
+   2. [Building OpenFHE in Windows](Instructions-for-building-OpenFHE-in-Windows)
+   3. [Building OpenFHE in macOS](Instructions-for-building-OpenFHE-in-macOS)
+   4. [Customizing the builds using CMake/make flags](Use-of-CMake-in-OpenFHE)
+2. [Instructions for building C++ projects that use OpenFHE](Instructions-for-building-user-projects-that-use-OpenFHE)
+2. [Explore the OpenFHE library directory structure](Library-Directory-Structure)
+3. [Use the OpenFHE library](Use-The-Library)
 
-To get familiar with the main API of PALISADE, we recommend looking at the code of the following examples:
+To get familiar with the main API of OpenFHE, we recommend looking at the code of the following examples:
    1. FHE for arithmetic over integers (BFV): 
        1. [Simple Code Example](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers.cpp)
        2. [Simple Code Example with Serialization](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/simple-integers-serial.cpp)
@@ -84,53 +84,53 @@ To get familiar with the main API of PALISADE, we recommend looking at the code 
        1. [Code Example for BGV, BFV, and CKKS](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/threshold-fhe.cpp)
 
 # Further Documentation
-Documents and README.md files in the PALISADE repo tree:
-1. [PALISADE User Manual](https://gitlab.com/palisade/palisade-development/blob/master/doc/palisade_manual.pdf) contains detailed descriptions of the PALISADE library and how to use it in applications
-2. [PALISADE Webinars](https://palisade-crypto.org/webinars) are YouTube videos (recorded monthly) that introduce and and discuss latest news on PALISADE, homomorphic encryption, and applications of homomorphic encryption 
-2. [PALISADE API](https://palisade.gitlab.io/palisade-development/classes.html) is the API documentation automatically generated using Doxygen
-2. [PALISADE Release Notes](https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md) are updates for every major and minor release
-3. [Benchmarking PALISADE code](https://gitlab.com/palisade/palisade-development/-/blob/master/benchmark/src/README.md) in the ```benchmark``` directory
+Documents and README.md files in the OpenFHE repo tree:
+1. [OpenFHE User Manual](https://gitlab.com/palisade/palisade-development/blob/master/doc/palisade_manual.pdf) contains detailed descriptions of the OpenFHE library and how to use it in applications
+2. [OpenFHE Webinars](https://palisade-crypto.org/webinars) are YouTube videos (recorded monthly) that introduce and and discuss latest news on OpenFHE, homomorphic encryption, and applications of homomorphic encryption 
+2. [OpenFHE API](https://palisade.gitlab.io/palisade-development/classes.html) is the API documentation automatically generated using Doxygen
+2. [OpenFHE Release Notes](https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md) are updates for every major and minor release
+3. [Benchmarking OpenFHE code](https://gitlab.com/palisade/palisade-development/-/blob/master/benchmark/src/README.md) in the ```benchmark``` directory
 3. [Example Programs for the Public Key Encryption (PKE) Module](https://gitlab.com/palisade/palisade-development/blob/master/src/pke/examples/README.md) in the ```src/pke/examples``` directory
 4. [The Palisade Lattice Layer](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/lattice/README.md) in the ```src/core/include/lattice``` directory
 5. [Various Mathematical Backends for Multiprecision Arithmetic](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/README.md) in the ```src/core/include/math``` directory
-6. [Discrete Gaussian Sampling implemented in PALISADE](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/SAMPLING_README.md) in the ```src/core/include/math``` directory
+6. [Discrete Gaussian Sampling implemented in OpenFHE](https://gitlab.com/palisade/palisade-development/blob/master/src/core/include/math/SAMPLING_README.md) in the ```src/core/include/math``` directory
 
 
 Wiki pages in ```doc/wiki```
 1. This [Home page](Home)
-3. [Publications on Lattice Crypto Scheme Implementations in PALISADE](Publications) 
+3. [Publications on Lattice Crypto Scheme Implementations in OpenFHE](Publications) 
 3. [Known Issues](Known-Issues)
 3. [CI Documentation](CI-Documentation)
 7. [Exception Handling](Palisade-Exceptions)
 8. [Frequently Asked Questions](Frequently-Asked-Questions)
 9. [How To Rebase a Feature Branch from the Master Branch](How-to-rebase-your-branch-from-the-master-branch)
 
-# Modifying and Improving PALISADE
+# Modifying and Improving OpenFHE
 
-We encourage you to modify and improve upon PALISADE. Please refer to the Contributing.md file for details on following our process for Major and Minor contributions, as well as discussions of our programming style requirements. [Contributing.md](https://gitlab.com/palisade/palisade-development/blob/master/Contributing.md).
+We encourage you to modify and improve upon OpenFHE. Please refer to the Contributing.md file for details on following our process for Major and Minor contributions, as well as discussions of our programming style requirements. [Contributing.md](https://gitlab.com/palisade/palisade-development/blob/master/Contributing.md).
 
-* If you plan major modifications of PALISADE, please consult with us first, as PALISADE is a work in progress. This way you can make sure your additions will be consistent with the planned releases of PALISADE. It will also ensure that you base your changes on the most recent version of the development library.
+* If you plan major modifications of OpenFHE, please consult with us first, as OpenFHE is a work in progress. This way you can make sure your additions will be consistent with the planned releases of OpenFHE. It will also ensure that you base your changes on the most recent version of the development library.
 
-* All additions to the released versions of PALISADE are subject to approval by the PALISADE governance team as outlined in the [PALISADE Governance document.](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md)
+* All additions to the released versions of OpenFHE are subject to approval by the OpenFHE governance team as outlined in the [OpenFHE Governance document.](https://gitlab.com/palisade/palisade-development/blob/master/Governance.md)
 
 # License Information
 
-The PALISADE library uses the 2-clause BSD license which makes it easier for companies and other organizations to use the software and incorporate it into products without worry of entangling and distracting licensing issues.
-  * [The PALISADE license can be seen here.](https://gitlab.com/palisade/palisade-development/blob/master/LICENSE)
+The OpenFHE library uses the 2-clause BSD license which makes it easier for companies and other organizations to use the software and incorporate it into products without worry of entangling and distracting licensing issues.
+  * [The OpenFHE license can be seen here.](https://gitlab.com/palisade/palisade-development/blob/master/LICENSE)
 
 # Thanks to Our Contributors
 
-Up-to-date lists of the organizations that have contributed and/or used PALISADE and the organizations that sponsored PALISADE development are available at https://palisade-crypto.org/community/.
+Up-to-date lists of the organizations that have contributed and/or used OpenFHE and the organizations that sponsored OpenFHE development are available at https://palisade-crypto.org/community/.
 
-An up-to-date list of core and community developers who have contributed code or algorithms to PALISADE is provided in the [Contributors wiki article](palisade-contributors).
+An up-to-date list of core and community developers who have contributed code or algorithms to OpenFHE is provided in the [Contributors wiki article](palisade-contributors).
 
-# How to Cite PALISADE
+# How to Cite OpenFHE
 
-To cite PALISADE in academic papers, please use the following BibTeX entry. If a different (older) version is used, please update the release version and month/year using the date from https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md
+To cite OpenFHE in academic papers, please use the following BibTeX entry. If a different (older) version is used, please update the release version and month/year using the date from https://gitlab.com/palisade/palisade-development/blob/master/Release_Notes.md
 
 ```
-@misc{PALISADE,
-    title = {{PALISADE} {L}attice {C}ryptography {L}ibrary (release 1.11.2)},
+@misc{OpenFHE,
+    title = {{OpenFHE} {L}attice {C}ryptography {L}ibrary (release 1.11.2)},
     howpublished =  {\url{https://palisade-crypto.org/}},
     month = May,
     year = 2021,
@@ -139,7 +139,7 @@ To cite PALISADE in academic papers, please use the following BibTeX entry. If a
 
 # Frequently Asked Questions
 
-Please see the PALISADE [Frequently-Asked-Questions](Frequently-Asked-Questions) Page for a list of common issues and solutions.
+Please see the OpenFHE [Frequently-Asked-Questions](Frequently-Asked-Questions) Page for a list of common issues and solutions.
 <!--
 # Other Wiki Pages
 
@@ -147,7 +147,7 @@ The following list of wiki pages may contain
 material of experimental nature that may not be included in the master
 branch. They are provided here for completeness. 
 
-Note to PALISADE support team, we should occasionally scrub the
+Note to OpenFHE support team, we should occasionally scrub the
 doc/wiki directory and ensure that we don't have any orphaned
 pages. the following are orphaned.
 

@@ -1,6 +1,6 @@
 The standard binary install using tools like `apt-get` will not work, and manual installation of GMP and NTL from the source code is needed. The steps are detailed below.
 
-Installing GMP and NTL for PALISADE:
+Installing GMP and NTL for OpenFHE:
 1. First, download gmp-6.1.2.tar.lz from https://ftp.gnu.org/gnu/gmp/
 ```
 wget https://ftp.gnu.org/gnu/gmp/gmp-6.1.2.tar.lz

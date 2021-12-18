@@ -2,7 +2,7 @@
 
 The PDF version of the API documentation is generated from the same tokens as the HTML, Doxygen is also the tool we use to generate both formats. Below are the instructions for how to generate the PDF version of the API documentation. 
 
-:warning: LaTeX isn't the PALISADE preferred API documentation, though we currently support it the HTML documentation is the preferred API documentation. 
+:warning: LaTeX isn't the OpenFHE preferred API documentation, though we currently support it the HTML documentation is the preferred API documentation. 
 
 Document Generation on Ubuntu
 =============================

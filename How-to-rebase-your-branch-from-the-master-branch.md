@@ -16,7 +16,7 @@ Generally one can rebase by doing the following:
 
 > git pull origin issue-123
 
-- Make sure both of branches build properly before going any further.  Correct any bugs on the feature branch and commit that branch.  Also check the master branch and notify the PALISADE team if there is an error in the master branch.
+- Make sure both of branches build properly before going any further.  Correct any bugs on the feature branch and commit that branch.  Also check the master branch and notify the OpenFHE team if there is an error in the master branch.
 
 - Run the following rebase operation:
 

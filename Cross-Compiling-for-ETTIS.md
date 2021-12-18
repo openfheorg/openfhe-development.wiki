@@ -1,5 +1,5 @@
 # Note: this is an experimental feature 
-One of our developers was working on on cross compilation to the ETTIS gnu radio system, but now is no longer with us. This feature is currently unsupported by the PALISADE group. 
+One of our developers was working on on cross compilation to the ETTIS gnu radio system, but now is no longer with us. This feature is currently unsupported by the OpenFHE group. 
 
 Here are the instructions for cross compiling for ETTIS
 
@@ -17,7 +17,7 @@ This installed the SDK in /usr/local/oecore-x86_64
 
 # Create a build directory
 
-`$ cd ${your PALISADE source directory}
+`$ cd ${your OpenFHE source directory}
 $ mkdir ettis
 $ cd ettis`
 

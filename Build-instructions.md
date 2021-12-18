@@ -1,8 +1,8 @@
-We use CMake to build PALISADE. The high-level (platform-independent) procedure for building PALISADE is as follows:
+We use CMake to build OpenFHE. The high-level (platform-independent) procedure for building OpenFHE is as follows:
 
 1. Install system prerequisites (if not already installed), including a C++ compiler with OMP support, cmake, make, and autoconf.
 
-2. Clone the PALISADE repo to your local machine.
+2. Clone the OpenFHE repo to your local machine.
 
 3. Create a directory where the binaries will be built. The typical choice is a subfolder "build". In this case, the commands are:
 ```
@@ -13,17 +13,17 @@ cmake ..
 	
 Note that CMake will check for any system dependencies that are needed for the build process. If the CMake build does not complete successfully, please review the errors CMake displays to determine any missing dependent components. If the error does not go away (even though you installed the dependency), try running "make clean" to clear the CMake cache.
 	
-4. If you want to use any external libraries, such as NTL/GMP and tcmalloc (for maximum run-time performance), install these libraries (see  [Use of CMake in PALISADE](Use of CMake in PALISADE)).
+4. If you want to use any external libraries, such as NTL/GMP and tcmalloc (for maximum run-time performance), install these libraries (see  [Use of CMake in OpenFHE](Use of CMake in OpenFHE)).
 
-5. Build PALISADE by running the following command (this will take few minutes; using the -j make command-line flag is suggested to speed up the build, though our experience shows that systems with 8 GB or less ram may have difficulty with larger values of j).
+5. Build OpenFHE by running the following command (this will take few minutes; using the -j make command-line flag is suggested to speed up the build, though our experience shows that systems with 8 GB or less ram may have difficulty with larger values of j).
 ```
 make
 ```
-If you want to build only library files or some other subset of PALISADE, please review the last paragraph of this page.  
+If you want to build only library files or some other subset of OpenFHE, please review the last paragraph of this page.  
 
-After the `make` completes, inside your specified "build" directory you should see all PALISADE library files in the "lib" folder, and other binaries as follows: demos in "bin/demo",  benchmarks in "bin/benchmark",  examples in "bin/examples" and  unit tests in "unittest".
+After the `make` completes, inside your specified "build" directory you should see all OpenFHE library files in the "lib" folder, and other binaries as follows: demos in "bin/demo",  benchmarks in "bin/benchmark",  examples in "bin/examples" and  unit tests in "unittest".
 
-6. Install PALISADE to a system directory (if desired or for production purposes)
+6. Install OpenFHE to a system directory (if desired or for production purposes)
 ```
 make install
 ```	
@@ -33,7 +33,7 @@ You would probably need to run `sudo make install` unless you are specifying som
 Testing and cleaning the build
 -------------------
 
-Once you have built PALISADE (especially for the first time on a new system), we recommend testing. 
+Once you have built OpenFHE (especially for the first time on a new system), we recommend testing. 
 
 1. Run all unit tests to make sure all capabilities operate as expected
 ```

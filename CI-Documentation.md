@@ -1,10 +1,10 @@
 # CI Pipeline Usage Guide
 
-PALISADE's CI pipelines are defined in ".gitlab-ci.yml", and are designed to work with GitLab's CI. Portability and usage in alternative CI workflows is neither guaranteed nor supported at this time.
+OpenFHE's CI pipelines are defined in ".gitlab-ci.yml", and are designed to work with GitLab's CI. Portability and usage in alternative CI workflows is neither guaranteed nor supported at this time.
 
-This guide is intended to serve as an overview of PALISADE's own CI pipelines, for more information on the GitLab CI system itself, please use the [GitLab CI documentation](https://docs.gitlab.com/ee/ci/).
+This guide is intended to serve as an overview of OpenFHE's own CI pipelines, for more information on the GitLab CI system itself, please use the [GitLab CI documentation](https://docs.gitlab.com/ee/ci/).
 
-For this guide, CI/CD must be enabled for your repository, and you must have a UNIX-based shell "runner" capable of compiling and installing PALISADE. If you need more information on setting up GitLab's Runner Servers, please use the [GitLab Runner Documentation](https://docs.gitlab.com/runner/).
+For this guide, CI/CD must be enabled for your repository, and you must have a UNIX-based shell "runner" capable of compiling and installing OpenFHE. If you need more information on setting up GitLab's Runner Servers, please use the [GitLab Runner Documentation](https://docs.gitlab.com/runner/).
 
 By default, the CI system will not start a pipeline on a push, unless it is to the branch ref `master`, or for a merge request via the GitLab site. Both of these actions initiate the same pipeline of tasks.
 
@@ -25,7 +25,7 @@ Once there, set the variable `DO_CI` to `Y` or `YES`, and run the pipeline. The 
 
 Enter these parameters during manual pipeline instantiation to define targeted pipeline versions you can run.
 
-These configuration options are available for master-based pipelines and manual pipelines. Downstream PALISADE repositories such as abe, signature, and trapdoor will also have the same configuration parameters that are set in your parent pipeline (ex. defining a pipeline with COMPILER=clang and DOWNSTREAM_TESTER will result in downstream pipelines also compiling with clang).
+These configuration options are available for master-based pipelines and manual pipelines. Downstream OpenFHE repositories such as abe, signature, and trapdoor will also have the same configuration parameters that are set in your parent pipeline (ex. defining a pipeline with COMPILER=clang and DOWNSTREAM_TESTER will result in downstream pipelines also compiling with clang).
 
 | Variable Name     | Valid Values | Default Values | Use                                    |
 |:------------------|:-------------|:---------------|:---------------------------------------|
@@ -44,7 +44,7 @@ Build-specific jobs also have unique identifiers of the build prefixed to their 
 
 When extending the CI, it is recommended to follow a similar format.
 
-### Supported builds for PALISADE:
+### Supported builds for OpenFHE:
 
 | Build Name              | Description                                                       |
 |-------------------------|-------------------------------------------------------------------|
@@ -99,7 +99,7 @@ Once complete, add it to the `unit_test` stage for the default branch.
 * tcm_ntl_mb6_build
 * debug_tcm_ntl_mb6_build
 
-Descriptions can be located in the "Supported Builds for PALISADE" section above.
+Descriptions can be located in the "Supported Builds for OpenFHE" section above.
 
 When complete, append these tests to `unit_test` stage of the target pipeline (the template is intended for use with the default pipeline).
 

@@ -1,7 +1,7 @@
 Frequently Asked Questions
 ====
 
-Building and Compiling PALISADE
+Building and Compiling OpenFHE
 ---
 
 Issue: 

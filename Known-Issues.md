@@ -1,2 +1,0 @@
-1. Compressed evaluation keys are not supported for certain scenarios. See https://gitlab.com/palisade/palisade-development/-/issues/88 and https://gitlab.com/palisade/palisade-development/-/issues/90 for more details.
-2. Please note that starting with v1.10.6, we support CKKS only for real-number arithmetic. The complex arithmetic option has been disabled.
